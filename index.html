@@ -103,7 +103,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(5,13,42,.95);backdrop-f
       <div id="activeRoomWorkspace" class="card hidden" style="border:2px solid var(--green); margin-bottom:16px; background:#07102f;">
         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #1b2b60; padding-bottom:8px; margin-bottom:10px;">
           <div>
-            <span class="tag green" id="activeRoomSubTag">Biology</span>
+            <span class="tag green" id="activeRoomSubTag">Study</span>
             <h3 id="activeRoomTitleName" style="margin-top:4px;">Room Name</h3>
           </div>
           <button class="danger small" onclick="leaveActiveRoom()">रूम छोड़ें (Exit)</button>
@@ -132,24 +132,8 @@ header{position:sticky;top:0;z-index:100;background:rgba(5,13,42,.95);backdrop-f
         
         <div style="display:flex; gap:6px; margin:10px 0; flex-wrap:wrap;">
           <button class="secondary small" onclick="switchStudyFolderTab('books')">📚 बुक्स</button>
-          <button class="secondary small" onclick="checkSubscriptionAndOpen('quiz')">🎓 टेस्ट (ABCD) [₹21/mo]</button>
+          <button class="secondary small" onclick="checkSubscriptionAndOpen('quiz')">🎓 टेस्ट</button>
           <button class="secondary small" onclick="switchStudyFolderTab('ca')">⚡ करेंट अफेयर्स</button>
-        </div>
-
-        <!-- Subject: Physics — Vectors (DPP 02) -->
-        <div class="card" style="background:#07102f; border-left:4px solid var(--brand); margin-bottom:12px;">
-          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-            <span class="tag">Subject: Physics</span>
-            <span class="tag green">NEET Physics</span>
-            <span class="tag orange">Class 11 Science</span>
-          </div>
-          <h3>सदिश (Vectors — DPP 02)</h3>
-          <p class="tiny muted" style="margin-top:4px;">29 संशोधित प्रश्न, नए सही उत्तर, विस्तृत हल और उत्तर कुंजी सहित।</p>
-          <div class="cardActions">
-            <a href="vector-dpp-02.html" target="_blank" rel="noopener noreferrer">
-              <button class="primary small">DPP 02 खोलें →</button>
-            </a>
-          </div>
         </div>
 
         <div id="studyFolderContent" style="margin-top:10px;">
@@ -160,8 +144,8 @@ header{position:sticky;top:0;z-index:100;background:rgba(5,13,42,.95);backdrop-f
       <div class="card" style="margin-bottom:12px;">
         <h3>➕ नया ग्रुप स्टडी रूम बनाएं</h3>
         <div class="fields">
-          <div class="field"><label>रूम नाम</label><input id="roomName" placeholder="NEET Biology Discussion"></div>
-          <div class="field"><label>विषय</label><input id="roomSubject" placeholder="Biology"></div>
+          <div class="field"><label>रूम नाम</label><input id="roomName" placeholder="Study Discussion Room"></div>
+          <div class="field"><label>विषय</label><input id="roomSubject" placeholder="General"></div>
         </div>
         <div class="field" style="margin-top:6px;"><label>पासकोड (वैकल्पिक)</label><input id="roomCode" placeholder="1234"></div>
         <button class="primary small" style="margin-top:8px;" onclick="createStudyRoom()">रूम बनाएं</button>
@@ -172,67 +156,31 @@ header{position:sticky;top:0;z-index:100;background:rgba(5,13,42,.95);backdrop-f
       <div id="studyRoomsList" class="grid2" style="margin-bottom:16px;"><div class="empty">लोड हो रहा है...</div></div>
     </section>
 
-    <!-- Learning & Exams Test Section (ABCD Options - Filter Required + Score Tracker + Sequential Timers) -->
+    <!-- Learning & Exams Test Section (Opens Separate Test Page) -->
     <section id="section-learning" class="hidden">
-      <div class="sectionHead"><div><h2>🎓 Learning &amp; Exams Tests</h2><p>एक बार में केवल एक प्रश्न का टाइमर चालू होगा। एक प्रश्न हल करने के बाद स्वतः अगले प्रश्न पर जा सकते हैं।</p></div></div>
-      
-      <div class="card" style="margin-bottom:14px; background:#0c1947; border:1px solid #2e458c;">
-        <h3 style="margin-top:0; font-size:14px; color:var(--orange);">🔍 परीक्षा और विषय चुनें (Required)</h3>
-        <div class="fields">
-          <div class="field">
-            <label>परीक्षा (Exam)</label>
-            <select id="filterExam" onchange="startQuizSession()">
-              <option value="">-- परीक्षा चुनें --</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>विषय (Subject)</label>
-            <select id="filterSubject" onchange="startQuizSession()">
-              <option value="">-- विषय चुनें --</option>
-            </select>
-          </div>
+      <div class="sectionHead">
+        <div>
+          <h2>🎓 Practice Tests</h2>
+          <p>टेस्ट चुनें — अलग परीक्षा पेज पर खुलेगा</p>
         </div>
       </div>
 
-      <!-- Live Score Board Summary Box -->
-      <div id="scoreBoardBox" class="card hidden" style="background:#0b302c; border:1px solid var(--green); margin-bottom:14px; display:flex; justify-content:space-around; text-align:center;">
-        <div>
-          <p class="tiny muted" style="margin:0;">कुल प्रश्न</p>
-          <strong id="totalQCount" style="font-size:18px;">0</strong>
-        </div>
-        <div>
-          <p class="tiny muted" style="margin:0;">सही (Correct)</p>
-          <strong id="correctCount" style="font-size:18px; color:var(--green);">0</strong>
-        </div>
-        <div>
-          <p class="tiny muted" style="margin:0;">गलत (Incorrect)</p>
-          <strong id="incorrectCount" style="font-size:18px; color:#ff5252;">0</strong>
-        </div>
+      <div class="chips" id="examFilterChips">
+        <button class="chip active" onclick="selectCatalogExam('All Exams', this)">All Exams</button>
       </div>
 
-      <!-- Sequential Single Question Container -->
-      <div id="quizQuestionBox" class="card hidden"></div>
-      
-      <div id="learningQuestionsList"><div class="empty">कृपया ऊपर दिए गए ड्रॉपडाउन से 'परीक्षा' और 'विषय' चुनें, तभी क्विज़ और टाइमर शुरू होंगे।</div></div>
+      <div class="chips" id="subjectFilterChips" style="border-bottom:1px solid #1b2b60; padding-bottom:10px;">
+        <button class="chip active" onclick="selectCatalogSubject('All Subjects', this)">All Subjects</button>
+      </div>
+
+      <div id="catalogChaptersList">
+        <div class="empty">टेस्ट कैटलॉग तैयार है। नए टेस्ट/JSON लिंक जोड़ते ही यहाँ दिखेंगे।</div>
+      </div>
     </section>
 
     <!-- Books & PDFs Section -->
     <section id="section-books" class="hidden">
       <div class="sectionHead"><div><h2>📚 Books &amp; PDFs</h2><p>ई-बुक्स और स्टडी मटेरियल</p></div></div>
-      <div class="card" style="border-left:4px solid var(--brand); margin-bottom:14px;">
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-          <span class="tag">Subject: Physics</span>
-          <span class="tag green">NEET Physics</span>
-          <span class="tag orange">Class 11 Science</span>
-        </div>
-        <h3>सदिश (Vectors — DPP 02)</h3>
-        <p class="tiny muted" style="margin-top:4px;">29 संशोधित प्रश्न, नए सही उत्तर, विस्तृत हल और उत्तर कुंजी सहित।</p>
-        <div class="cardActions">
-          <a href="vector-dpp-02.html" target="_blank" rel="noopener noreferrer">
-            <button class="primary small">DPP 02 खोलें →</button>
-          </a>
-        </div>
-      </div>
       <div id="allBooks" class="grid2"><div class="empty">लोड हो रहा है...</div></div>
     </section>
 
@@ -332,39 +280,21 @@ header{position:sticky;top:0;z-index:100;background:rgba(5,13,42,.95);backdrop-f
     </div>
     
     <div class="adminBox">
-      <h3 style="margin-top:0; font-size:14px; color:var(--green);">➕ नया कंटेंट जोड़ें (Questions)</h3>
+      <h3 style="margin-top:0; font-size:14px; color:var(--green);">➕ नया कंटेंट जोड़ें</h3>
       <div class="fields">
         <div class="field">
           <label>प्रकार</label>
           <select id="adminPostType" onchange="toggleAdminFields()">
-            <option value="questions">🎓 परीक्षा टेस्ट / Quiz (ABCD)</option>
             <option value="books">📚 बुक / PDF</option>
             <option value="news">📰 ताज़ा खबर / Current Affairs</option>
             <option value="jobs">💼 जॉब वेकेंसी</option>
           </select>
         </div>
-        <div class="field"><label>श्रेणी</label><input id="adminCategory" placeholder="Current Affairs / SSC"></div>
+        <div class="field"><label>श्रेणी</label><input id="adminCategory" placeholder="Current Affairs / Books"></div>
       </div>
 
-      <div id="examSubjectBox" class="fields">
-        <div class="field"><label>परीक्षा (Exam)</label><input id="adminExamName" placeholder="SSC / Railway / All Exams"></div>
-        <div class="field"><label>विषय (Subject)</label><input id="adminSubjectName" placeholder="Current Affairs"></div>
-      </div>
-
-      <div class="field"><label>प्रश्न / शीर्षक</label><input id="adminTitle" placeholder="प्रश्न यहाँ लिखें..."></div>
+      <div class="field"><label>शीर्षक</label><input id="adminTitle" placeholder="शीर्षक यहाँ लिखें..."></div>
       <div class="field"><label>विवरण</label><textarea id="adminDesc" placeholder="विवरण..."></textarea></div>
-      
-      <div id="questionOptionsBox">
-        <div class="fields">
-          <div class="field"><label>ऑप्शन A</label><input id="optA" placeholder="विकल्प A"></div>
-          <div class="field"><label>ऑप्शन B</label><input id="optB" placeholder="विकल्प B"></div>
-        </div>
-        <div class="fields">
-          <div class="field"><label>ऑप्शन C</label><input id="optC" placeholder="विकल्प C"></div>
-          <div class="field"><label>ऑप्शन D</label><input id="optD" placeholder="विकल्प D"></div>
-        </div>
-        <div class="field"><label>सही उत्तर</label><select id="correctOpt"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>
-      </div>
 
       <div class="fields">
         <div class="field"><label>इमेज URL</label><input id="adminImg" type="url" placeholder="https://..."></div>
@@ -431,7 +361,6 @@ header{position:sticky;top:0;z-index:100;background:rgba(5,13,42,.95);backdrop-f
 <div id="toast" class="status hidden" style="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);z-index:300;max-width:90%;"></div>
 
 <script>
-// Firebase Configuration (starhubes-305d7)
 const firebaseConfig = {
   apiKey: "AIzaSyB6EVOR_DV_-v1eAuU7WTilxw2sh6Fu4eE",
   authDomain: "starhubes-305d7.firebaseapp.com",
@@ -449,12 +378,6 @@ let currentUser = JSON.parse(localStorage.getItem('starhubes_user') || 'null');
 const MASTER_ADMIN_EMAIL = "amitprajapat858904@gmail.com";
 let currentActiveRoom = null;
 
-// Sequential Quiz State Variables
-let activeQuizQuestions = [];
-let currentQuizIndex = 0;
-let currentQuestionTimer = null;
-let quizStats = { total: 0, correct: 0, incorrect: 0 };
-
 window.showToast = msg => {
   const t = el('toast');
   if(!t) return;
@@ -471,52 +394,16 @@ function setStatus(id, msg, type = '') {
   if (type) x.classList.add(type);
 }
 
-// Subscription & Trial Check Logic
 window.checkSubscriptionAndOpen = (tabName) => {
   if (!currentUser) {
     openAuth();
     showToast('टेस्ट देखने के लिए पहले लॉगिन करें!');
     return;
   }
-  if (currentUser.email === MASTER_ADMIN_EMAIL) {
-    switchStudyFolderTab(tabName);
-    return;
-  }
-
-  const subKey = 'starhubes_sub_' + currentUser.email;
-  let subData = JSON.parse(localStorage.getItem(subKey) || 'null');
-
-  if (!subData) {
-    const takeTrial = confirm('🎉 StarHubes Tests में आपका स्वागत है!\nक्या आप "5 दिन का फ्री ट्रायल" शुरू करना चाहते हैं?');
-    if (takeTrial) {
-      const expiryTime = new Date().getTime() + (5 * 24 * 60 * 60 * 1000);
-      localStorage.setItem(subKey, JSON.stringify({ plan: 'Free Trial', expires: expiryTime }));
-      alert('बधाई हो! आपका 5 दिन का फ्री ट्रायल एक्टिव हो गया है।');
-      switchStudyFolderTab(tabName);
-    } else {
-      const buyMonthly = confirm('या ₹21 प्रति माह (Full Access) प्लान लें?\nठीक है पर क्लिक करके प्लान एक्टिव करें।');
-      if (buyMonthly) {
-        const expiryTime = new Date().getTime() + (30 * 24 * 60 * 60 * 1000);
-        localStorage.setItem(subKey, JSON.stringify({ plan: '₹21/Month Full Access', expires: expiryTime }));
-        alert('💳 भुगतान सफल! आपका ₹21 प्रति माह का प्लान एक्टिव हो गया है।');
-        switchStudyFolderTab(tabName);
-      }
-    }
-    return;
-  }
-
-  if (subData.expires > new Date().getTime()) {
-    switchStudyFolderTab(tabName);
-  } else {
-    alert('⏳ आपका सब्सक्रिप्शन समाप्त हो गया है। फुल एक्सेस के लिए ₹21 प्रति माह का प्लान लें।');
-    localStorage.removeItem(subKey);
-    checkSubscriptionAndOpen(tabName);
-  }
+  switchStudyFolderTab(tabName);
 };
 
 window.showSection = name => {
-  if(currentQuestionTimer) clearInterval(currentQuestionTimer);
-
   document.querySelectorAll("main section[id^='section-']").forEach(s => s.classList.add('hidden'));
   const target = el('section-' + name);
   if (target) target.classList.remove('hidden');
@@ -526,7 +413,7 @@ window.showSection = name => {
   
   if (name === 'study') { loadStudyRooms(); switchStudyFolderTab('books'); }
   if (name === 'apps') loadMarketplaceApps();
-  if (name === 'learning') { populateExamSubjectFilters(); }
+  if (name === 'learning') { renderCatalogChapters(); }
   if (name === 'books') loadBooksList();
   refreshContent();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -573,19 +460,10 @@ window.openAdminModal = () => {
   if(!currentUser || currentUser.email !== MASTER_ADMIN_EMAIL) { showToast('अनुमति नहीं है!'); return; }
   el('adminStatus').classList.add('hidden');
   el('adminTitle').value = ''; el('adminDesc').value = ''; el('adminImg').value = ''; el('adminPdfUrl').value = '';
-  el('adminExamName').value = ''; el('adminSubjectName').value = '';
-  el('optA').value = ''; el('optB').value = ''; el('optC').value = ''; el('optD').value = '';
-  toggleAdminFields();
   loadAdminItemsList();
   el('adminModal').classList.remove('hidden');
 };
 window.closeAdminModal = () => el('adminModal').classList.add('hidden');
-
-window.toggleAdminFields = () => {
-  const type = el('adminPostType').value;
-  el('questionOptionsBox').style.display = type === 'questions' ? 'block' : 'none';
-  el('examSubjectBox').style.display = type === 'questions' ? 'grid' : 'none';
-};
 
 window.openCreateModal = () => {
   if(!currentUser) { openAuth(); showToast('खबर डालने के लिए लॉगिन करें।'); return; }
@@ -617,7 +495,7 @@ function parseJwt(token) {
   var base64Url = token.split('.')[1];
   var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
   var jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
-      return '%' + ('0' + c.charCodeAt(0).toString(16)).slice(-2);
+      return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
   }).join(''));
   return JSON.parse(jsonPayload);
 }
@@ -692,22 +570,13 @@ window.adminPublishContent = async () => {
   const image = safeUrl(el('adminImg').value.trim());
   const url = safeUrl(el('adminPdfUrl').value.trim());
 
-  if(!title) { setStatus('adminStatus', 'शीर्षक या प्रश्न अनिवार्य है।', 'err'); return; }
+  if(!title) { setStatus('adminStatus', 'शीर्षक अनिवार्य है।', 'err'); return; }
 
-  let newItem = { id: 'item_' + Date.now(), title, description, category, image, url, created_at: new Date().toISOString() };
-  if(type === 'questions') {
-    newItem.examName = el('adminExamName').value.trim() || 'SSC / All Exams';
-    newItem.subjectName = el('adminSubjectName').value.trim() || 'Current Affairs';
-    newItem.options = [el('optA').value.trim(), el('optB').value.trim(), el('optC').value.trim(), el('optD').value.trim()];
-    newItem.correct = el('correctOpt').value;
-  }
-
+  const newItem = { id: 'item_' + Date.now(), title, description, category, image, url, created_at: new Date().toISOString() };
   await saveDBAsync(type, newItem);
 
   setStatus('adminStatus', 'पब्लिश हो गया!', 'ok');
   el('adminTitle').value = ''; el('adminDesc').value = ''; el('adminImg').value = ''; el('adminPdfUrl').value = '';
-  el('adminExamName').value = ''; el('adminSubjectName').value = '';
-  el('optA').value = ''; el('optB').value = ''; el('optC').value = ''; el('optD').value = '';
   
   loadAdminItemsList();
   await refreshContent();
@@ -718,7 +587,7 @@ async function loadAdminItemsList() {
   const target = el('adminItemsList');
   if(!target) return;
   let all = [];
-  for(let t of ['questions', 'books', 'news', 'jobs']) {
+  for(let t of ['books', 'news', 'jobs']) {
     let items = await getDBAsync(t);
     items.forEach(x => all.push({ ...x, _type: t }));
   }
@@ -740,194 +609,62 @@ window.deleteAdminItem = async (type, id) => {
   showToast('हटा दिया गया।');
 };
 
-async function populateExamSubjectFilters() {
-  const qs = await getDBAsync('questions');
-  const examSelect = el('filterExam');
-  const subjSelect = el('filterSubject');
-  if(!examSelect || !subjSelect) return;
+// Test Catalog (Opens Separate Page on Click)
+const starhubesTestCatalog = [];
+let currentCatalogExam = "All Exams";
+let currentCatalogSubject = "All Subjects";
 
-  const exams = [...new Set(qs.map(q => q.examName).filter(Boolean))];
-  const subjects = [...new Set(qs.map(q => q.subjectName).filter(Boolean))];
+window.selectCatalogExam = (examName, btn) => {
+  currentCatalogExam = examName;
+  document.querySelectorAll('#examFilterChips .chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderCatalogChapters();
+};
 
-  examSelect.innerHTML = '<option value="">-- परीक्षा चुनें --</option>' + exams.map(e => `<option value="${e}">${e}</option>`).join('');
-  subjSelect.innerHTML = '<option value="">-- विषय चुनें --</option>' + subjects.map(s => `<option value="${s}">${s}</option>`).join('');
-}
+window.selectCatalogSubject = (subjName, btn) => {
+  currentCatalogSubject = subjName;
+  document.querySelectorAll('#subjectFilterChips .chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderCatalogChapters();
+};
 
-// ==========================================
-// SEQUENTIAL QUIZ ENGINE (एक-एक करके प्रश्न और टाइमर)
-// ==========================================
-window.startQuizSession = async () => {
-  if(currentQuestionTimer) clearInterval(currentQuestionTimer);
-
-  const targetList = el('learningQuestionsList');
-  const scoreBox = el('scoreBoardBox');
-  const qBox = el('quizQuestionBox');
-  if(!targetList) return;
-
-  const selectedExam = el('filterExam') ? el('filterExam').value : '';
-  const selectedSubj = el('filterSubject') ? el('filterSubject').value : '';
-
-  if(!selectedExam || !selectedSubj) {
-    if(scoreBox) scoreBox.classList.add('hidden');
-    if(qBox) qBox.classList.add('hidden');
-    targetList.innerHTML = '<div class="empty">कृपया ऊपर दिए गए ड्रॉपडाउन से ' + (!selectedExam ? 'परीक्षा' : 'विषय') + ' चुनें, तभी क्विज़ शुरू होगी।</div>';
+function renderCatalogChapters() {
+  const wrap = el('catalogChaptersList');
+  if (!wrap) return;
+  const filtered = starhubesTestCatalog.filter(t =>
+    (currentCatalogExam === "All Exams" || t.exam === currentCatalogExam) &&
+    (currentCatalogSubject === "All Subjects" || t.subject === currentCatalogSubject)
+  );
+  if (!filtered.length) {
+    wrap.innerHTML = '<div class="empty">टेस्ट कैटलॉग खाली है। नए टेस्ट/JSON लिंक जोड़ते ही यहाँ दिखेंगे।</div>';
     return;
   }
-
-  let qs = await getDBAsync('questions');
-  activeQuizQuestions = qs.filter(q => q.examName === selectedExam && q.subjectName === selectedSubj);
-
-  if(!activeQuizQuestions.length) { 
-    if(scoreBox) scoreBox.classList.add('hidden');
-    if(qBox) qBox.classList.add('hidden');
-    targetList.innerHTML = '<div class="empty">चयनित परीक्षा और विषय के लिए कोई प्रश्न उपलब्ध नहीं है।</div>'; 
-    return; 
-  }
-
-  currentQuizIndex = 0;
-  quizStats = { total: activeQuizQuestions.length, correct: 0, incorrect: 0 };
-  updateScoreBoardDisplay();
-
-  if(scoreBox) scoreBox.classList.remove('hidden');
-  if(qBox) qBox.classList.remove('hidden');
-  targetList.innerHTML = '';
-
-  renderCurrentQuizQuestion();
-};
-
-function renderCurrentQuizQuestion() {
-  if(currentQuestionTimer) clearInterval(currentQuestionTimer);
-
-  const qBox = el('quizQuestionBox');
-  if(!qBox) return;
-
-  if(currentQuizIndex >= activeQuizQuestions.length) {
-    qBox.innerHTML = `
-      <div style="text-align:center; padding:20px;">
-        <h3 style="color:var(--green); font-size:20px;">🎉 क्विज़ समाप्त हो गई!</h3>
-        <p>कुल प्रश्न: ${quizStats.total} | सही: ${quizStats.correct} | गलत: ${quizStats.incorrect}</p>
-        <button class="primary small" style="margin-top:10px;" onclick="startQuizSession()">पुनः प्रयास करें</button>
+  wrap.innerHTML = filtered.map(t => `
+    <div class="card" style="margin-bottom:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+      <div>
+        <span class="tag">${escapeHtml(t.exam)}</span>
+        <span class="tag green">${escapeHtml(t.subject)}</span>
+        <h3 style="margin-top:6px;">${escapeHtml(t.title)}</h3>
       </div>
-    `;
-    return;
-  }
-
-  const q = activeQuizQuestions[currentQuizIndex];
-  
-  qBox.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <div style="display:flex; gap:6px;">
-        <span class="tag green">🎯 प्रश्न ${currentQuizIndex + 1} / ${activeQuizQuestions.length}</span>
-      </div>
-      <span class="tag" style="background:#4b1c35; color:#ffc1d3;" id="singleQuestionTimer">⏳ 45s</span>
+      <a href="${safeUrl(t.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+        <button class="primary small">टेस्ट खोलें →</button>
+      </a>
     </div>
-    <h3 style="margin-top:6px;">${escapeHtml(q.title)}</h3>
-    ${q.image ? `<img class="newsImg" src="${q.image}" alt="Img">` : ''}
-    <p>${escapeHtml(q.description)}</p>
-    
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;" id="optionsGrid">
-      ${(q.options || []).map((opt, i) => `<button class="ghost small" style="text-align:left; padding:8px 10px; border:1px solid #2b458c;" onclick="handleQuizAnswer('${String.fromCharCode(65+i)}', '${q.correct}', this)"><strong>${String.fromCharCode(65+i)}.</strong> ${escapeHtml(opt)}</button>`).join('')}
-    </div>
-    <p id="singleQuizResult" style="margin-top:10px; font-weight:700;"></p>
-    <div id="nextQuestionBtnBox" style="margin-top:12px; display:none;">
-      <button class="primary small" onclick="moveToNextQuizQuestion()">अगला प्रश्न →</button>
-    </div>
-  `;
-
-  startSingleQuestionTimer(q.correct);
-}
-
-function startSingleQuestionTimer(correctOption) {
-  let timeLeft = 45;
-  const timerEl = el('singleQuestionTimer');
-  if(!timerEl) return;
-
-  currentQuestionTimer = setInterval(() => {
-    timeLeft--;
-    if(timerEl) timerEl.textContent = `⏳ ${timeLeft}s`;
-
-    if(timeLeft <= 0) {
-      clearInterval(currentQuestionTimer);
-      if(timerEl) timerEl.textContent = `⌛ समय समाप्त!`;
-      
-      quizStats.incorrect++;
-      updateScoreBoardDisplay();
-
-      const buttons = document.querySelectorAll('#optionsGrid button');
-      buttons.forEach(b => {
-        b.disabled = true;
-        if(b.innerText.trim().startsWith(correctOption + '.')) {
-          b.style.background = '#0d4b45';
-        }
-      });
-
-      const resEl = el('singleQuizResult');
-      if(resEl) {
-        resEl.textContent = `⏰ समय खत्म! सही उत्तर था: ${correctOption}`;
-        resEl.style.color = 'var(--orange)';
-      }
-      
-      if(el('nextQuestionBtnBox')) el('nextQuestionBtnBox').style.display = 'block';
-    }
-  }, 1000);
-}
-
-window.handleQuizAnswer = (chosen, correct, btn) => {
-  if(currentQuestionTimer) clearInterval(currentQuestionTimer);
-
-  const buttons = document.querySelectorAll('#optionsGrid button');
-  buttons.forEach(b => b.disabled = true);
-
-  const resEl = el('singleQuizResult');
-
-  if(chosen === correct) {
-    quizStats.correct++;
-    if(resEl) {
-      resEl.textContent = '🎉 सही उत्तर!';
-      resEl.style.color = 'var(--green)';
-    }
-    btn.style.background = '#0d4b45';
-  } else {
-    quizStats.incorrect++;
-    if(resEl) {
-      resEl.textContent = `❌ गलत। सही उत्तर: ${correct}`;
-      resEl.style.color = '#ff5252';
-    }
-    btn.style.background = '#4b1c35';
-    buttons.forEach(b => {
-      if(b.innerText.trim().startsWith(correct + '.')) {
-        b.style.background = '#0d4b45';
-      }
-    });
-  }
-
-  updateScoreBoardDisplay();
-  if(el('nextQuestionBtnBox')) el('nextQuestionBtnBox').style.display = 'block';
-};
-
-window.moveToNextQuizQuestion = () => {
-  currentQuizIndex++;
-  renderCurrentQuizQuestion();
-};
-
-function updateScoreBoardDisplay() {
-  if(el('totalQCount')) el('totalQCount').textContent = quizStats.total;
-  if(el('correctCount')) el('correctCount').textContent = quizStats.correct;
-  if(el('incorrectCount')) el('incorrectCount').textContent = quizStats.incorrect;
+  `).join('');
 }
 
 window.loadBooksList = async () => {
   const target = el('allBooks');
   if(!target) return;
   const books = await getDBAsync('books');
-  if(!books.length) { target.innerHTML = '<div class="empty">कोई अतिरिक्त बुक उपलब्ध नहीं है।</div>'; return; }
+  if(!books.length) { target.innerHTML = '<div class="empty">कोई बुक/पीडीएफ उपलब्ध नहीं है।</div>'; return; }
   target.innerHTML = books.map(b => `
     <div class="card">
       <span class="tag green">${escapeHtml(b.category)}</span>
       <h3>${escapeHtml(b.title)}</h3>
       ${b.image ? `<img class="newsImg" src="${b.image}" alt="Book">` : ''}
       <p>${escapeHtml(b.description)}</p>
-      ${b.url ? `<div class="cardActions"><a href="${b.url}" target="_blank" rel="noopener noreferrer"><button class="primary small">📥 PDF पढ़ें</button></a></div>` : ''}
+      ${b.url ? `<div class="cardActions"><a href="${safeUrl(b.url)}" target="_blank" rel="noopener noreferrer"><button class="primary small">📥 PDF पढ़ें</button></a></div>` : ''}
     </div>
   `).join('');
 };
@@ -937,7 +674,7 @@ window.switchStudyFolderTab = async tab => {
   if(!target) return;
   if(tab === 'books') {
     const books = await getDBAsync('books');
-    if(!books.length) { target.innerHTML = '<div class="empty">कोई अतिरिक्त बुक/पीडीएफ उपलब्ध नहीं है।</div>'; return; }
+    if(!books.length) { target.innerHTML = '<div class="empty">कोई बुक/पीडीएफ उपलब्ध नहीं है।</div>'; return; }
     target.innerHTML = `<div class="grid2">${books.map(b => `
       <div class="card" style="background:#07102f;">
         <span class="tag green">${escapeHtml(b.category)}</span>
@@ -1106,7 +843,7 @@ window.promptJoinRoom = (roomId, roomName, roomSubject, roomPasscode) => {
   el('activeRoomWorkspace').scrollIntoView({ behavior: 'smooth' });
   
   loadRoomMessages();
-  showToast('🔓 स्टडी रूम सफलतापूप्र्वक खुल गया!');
+  showToast('🔓 स्टडी रूम सफलतापूर्वक खुल गया!');
 };
 
 window.leaveActiveRoom = () => {
@@ -1161,6 +898,10 @@ window.updateRoomNotepad = async (val) => {
     await db.collection('study_rooms').doc(currentActiveRoom.id).update({ notepad: val });
   } catch(e) {}
 };
+
+updateSession();
+applyCompanyBranding();
+refreshContent();
 </script>
 </body>
 </html>
