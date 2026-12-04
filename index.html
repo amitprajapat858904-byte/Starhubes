@@ -18,7 +18,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(5,13,42,.95);backdrop-f
 .topNavLinks{display:flex;gap:4px;align-items:center;overflow-x:auto;padding:2px 0}.topNavLinks button{background:transparent;color:#d6defa;font-size:12px;padding:6px 10px;border-radius:6px;white-space:nowrap}.topNavLinks button.active,.topNavLinks button:hover{background:#182b67;color:#fff}
 .search{flex:1;max-width:160px;position:relative}.search input{width:100%;border:1px solid #263a78;background:#101e4c;color:#f4f6ff;border-radius:8px;padding:6px 10px;font-size:12px;outline:none}.search input::placeholder{color:#8e9dc9}.topActions{margin-left:auto;display:flex;gap:6px;align-items:center}.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#173f9d,#6639ba);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}
 .layout{max-width:1280px;margin:16px auto;padding:0 12px 80px 12px}.main{min-width:0}.hero{padding:18px;background:linear-gradient(120deg,#182c75,#365fe2 60%,#7355d7);color:white;position:relative;overflow:hidden;border-radius:14px}.hero h1{font-size:clamp(18px,2.5vw,28px);line-height:1.2;margin:0 0 8px;max-width:500px}.hero p{margin:0 0 12px;color:#e4eaff;font-size:12px;max-width:550px}.hero .pill{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:3px 8px;border-radius:99px;font-size:10px;margin-bottom:8px}
-.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}.sectionHead h2{font-size:16px;margin:0}.sectionHead p{font-size:11px;margin:2px 0 0;color:var(--muted)}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chip{background:#101d49;border:1px solid #263a78;padding:6px 10px;border-radius:99px;color:#eaf0ff;font-size:12px;cursor:pointer}.chip.active{background:#182b67;color:#fff;border-color:#3d65d7}
+.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}.sectionHead h2{font-size:16px;margin:0}.sectionHead p{font-size:11px;margin:2px 0 0;color:var(--muted)}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chip{background:#101d49;border:1px solid #263a78;padding:6px 10px;border-radius:99px;color:#eaf0ff;font-size:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}.chip.active{background:#182b67;color:#fff;border-color:#3d65d7}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:14px;min-width:0;background:#0b1740;border:1px solid #1c2d65;border-radius:14px;box-shadow:var(--shadow);color:var(--text)}.newsCard{display:flex;flex-direction:column;gap:8px}.newsImg{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-top:6px}.tag{display:inline-flex;align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:.02em;border-radius:6px;padding:3px 6px;background:#1a2d6b;color:#b9ccff}.tag.green{background:#0d4b45;color:#a2ffe0}.tag.orange{background:#563a12;color:#ffdb91}
 .card h3{margin:0;font-size:15px;line-height:1.3}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:var(--muted);margin-top:auto;padding-top:4px}.cardActions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 
@@ -83,11 +83,14 @@ header{position:sticky;top:0;z-index:100;background:rgba(5,13,42,.95);backdrop-f
         <span class="pill">LIVE NEWS • CURRENT AFFAIRS • STUDY HUB</span>
         <h1>ताज़ा खबरें और लाइव करेंट अफेयर्स<br>हमेशा बिल्कुल फ्री।</h1>
         <p>बिना किसी रुकावट के दैनिक करेंट अफेयर्स पढ़ें, सरकारी नौकरियां देखें और ग्रुप स्टडी करें।</p>
-        <button class="primary small" onclick="showSection('news')">सभी खबरें पढ़ें →</button>
+        <a href="current-affairs-reader.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+          <button class="primary small">⚡ Current Affairs (अलग पेज) →</button>
+        </a>
         <button class="ghost small" style="color:white;border-color:#ffffff66;margin-left:4px" onclick="showSection('study')">स्टडी फोल्डर</button>
       </div>
       <div class="chips">
-        <button class="chip active" onclick="showSection('home')">📰 News &amp; CA</button>
+        <a href="current-affairs-reader.html" target="_blank" rel="noopener noreferrer" class="chip active">⚡ Current Affairs पेज</a>
+        <button class="chip" onclick="showSection('news')">📰 News</button>
         <button class="chip" onclick="showSection('study')">👥 Study &amp; Folder</button>
         <button class="chip" onclick="showSection('learning')">🎓 Tests &amp; Quiz</button>
       </div>
@@ -130,10 +133,12 @@ header{position:sticky;top:0;z-index:100;background:rgba(5,13,42,.95);backdrop-f
         <h3>📂 Integrated Study Folder (Books, PDFs &amp; Tests)</h3>
         <p class="muted tiny">यहाँ सभी ई-बुक्स, पीडीएफ और ऑनलाइन टेस्ट उपलब्ध हैं।</p>
         
-        <div style="display:flex; gap:6px; margin:10px 0; flex-wrap:wrap;">
+        <div style="display:flex; gap:6px; margin:10px 0; flex-wrap:wrap; align-items:center;">
           <button class="secondary small" onclick="switchStudyFolderTab('books')">📚 बुक्स</button>
           <button class="secondary small" onclick="checkSubscriptionAndOpen('quiz')">🎓 टेस्ट</button>
-          <button class="secondary small" onclick="switchStudyFolderTab('ca')">⚡ करेंट अफेयर्स</button>
+          <a href="current-affairs-reader.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+            <button class="primary small">⚡ Current Affairs (नया पेज) →</button>
+          </a>
         </div>
 
         <div id="studyFolderContent" style="margin-top:10px;">
@@ -222,7 +227,18 @@ header{position:sticky;top:0;z-index:100;background:rgba(5,13,42,.95);backdrop-f
 
     <!-- News & Current Affairs Section -->
     <section id="section-news" class="hidden">
-      <div class="sectionHead"><div><h2>📰 News &amp; Live Current Affairs</h2><p>दैनिक करेंट अफेयर्स और ताज़ा खबरें</p></div><button class="secondary small" onclick="refreshContent()">↻ Refresh</button></div>
+      <div class="sectionHead">
+        <div>
+          <h2>📰 News &amp; Live Current Affairs</h2>
+          <p>दैनिक करेंट अफेयर्स और ताज़ा खबरें</p>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <a href="current-affairs-reader.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+            <button class="primary small">⚡ Current Affairs पेज →</button>
+          </a>
+          <button class="secondary small" onclick="refreshContent()">↻ Refresh</button>
+        </div>
+      </div>
       <div id="allNews" class="grid2"><div class="empty">लोड हो रहा है...</div></div>
     </section>
 
@@ -609,7 +625,6 @@ window.deleteAdminItem = async (type, id) => {
   showToast('हटा दिया गया।');
 };
 
-// Test Catalog (Opens Separate Page on Click)
 const starhubesTestCatalog = [];
 let currentCatalogExam = "All Exams";
 let currentCatalogSubject = "All Subjects";
@@ -685,17 +700,6 @@ window.switchStudyFolderTab = async tab => {
     `).join('')}</div>`;
   } else if(tab === 'quiz') {
     showSection('learning');
-  } else if(tab === 'ca') {
-    const news = await getDBAsync('news');
-    if(!news.length) { target.innerHTML = '<div class="empty">कोई लाइव करेंट अफेयर्स उपलब्ध नहीं है।</div>'; return; }
-    target.innerHTML = `<div class="grid2">${news.map(n => `
-      <div class="card" style="background:#07102f;">
-        <span class="tag orange">${escapeHtml(n.category || 'CURRENT AFFAIRS')}</span>
-        <h3>${escapeHtml(n.title)}</h3>
-        <p>${escapeHtml(n.description)}</p>
-        ${n.url ? `<div class="cardActions"><a href="${safeUrl(n.url)}" target="_blank" rel="noopener noreferrer"><button class="secondary small">पूरा पढ़ें</button></a></div>` : ''}
-      </div>
-    `).join('')}</div>`;
   }
 };
 
