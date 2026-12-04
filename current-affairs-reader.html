@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarHubes — Current Affairs Reader</title>
+<style>
+:root{--bg:#050d2a;--card:#0c1740;--text:#f4f6ff;--muted:#a8b4da;--brand:#2878ff;--line:#1b2b60;--green:#16c784;--orange:#ffb020;--shadow:0 16px 40px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1a1457 0%,#07102f 42%,#040a20 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:100;background:rgba(5,13,42,.95);backdrop-filter:blur(16px);border-bottom:1px solid #1b2b60}
+.top{max-width:1100px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:900}
+.logoMark{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#173f9d,#6639ba)}
+button{cursor:pointer;border:0;border-radius:8px;padding:7px 12px;font-weight:600;font:inherit;transition:.2s}
+.primary{background:linear-gradient(110deg,#2878ff,#8748ff);color:#fff}
+.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.small{padding:6px 11px;font-size:12px}
+.container{max-width:1100px;margin:18px auto;padding:0 14px 50px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar input{flex:1;min-width:220px;background:#101e4c;border:1px solid #263a78;color:#fff;border-radius:8px;padding:8px 12px;font-size:13px;outline:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.chip{background:#101d49;border:1px solid #263a78;padding:6px 12px;border-radius:99px;color:#eaf0ff;font-size:12px}
+.chip.active{background:#182b67;border-color:#4f7bff;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#0b1740;border:1px solid #1c2d65;border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;background:#1a2d6b;color:#b9ccff;margin-bottom:8px}
+.tag.green{background:#0d4b45;color:#a2ffe0}
+.tag.orange{background:#563a12;color:#ffdb91}
+.card h3{margin:0 0 10px;font-size:15px}
+ul{margin:0;padding-left:18px;font-size:13px;line-height:1.65;color:#e2e8ff}
+li{margin-bottom:4px}
+@media(max-width:750px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo">
+      <div class="logoMark">S</div>
+      <span>StarHubes — Current Affairs</span>
+    </div>
+    <a href="index.html" style="text-decoration:none;"><button class="ghost small">← मुख्य पेज पर जाएं</button></a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="toolbar">
+    <input id="caSearch" type="text" placeholder="पदाधिकारी, राज्य, फसल, खनिज या योजना खोजें..." oninput="renderCA()">
+  </div>
+
+  <div class="chips" id="caChips">
+    <button class="chip active" onclick="setCat('all', this)">सभी (All)</button>
+    <button class="chip" onclick="setCat('officials', this)">🏛️ प्रमुख पदाधिकारी</button>
+    <button class="chip" onclick="setCat('intl', this)">🌐 अंतर्राष्ट्रीय संगठन</button>
+    <button class="chip" onclick="setCat('agri_minerals', this)">🌾 कृषि व खनिज</button>
+    <button class="chip" onclick="setCat('forest', this)">🌳 वन रिपोर्ट 2023</button>
+    <button class="chip" onclick="setCat('schemes_fest', this)">📌 योजनाएँ व उत्सव</button>
+  </div>
+
+  <div class="grid" id="caGrid"></div>
+</div>
+
+<script>
+const caSections = [
+  {
+    cat: "officials",
+    tag: "संवैधानिक व संसदीय प्रमुख",
+    tagClass: "green",
+    title: "राष्ट्रपति, उपराष्ट्रपति, प्रधानमंत्री व संसद",
+    items: [
+      "राष्ट्रपति: द्रौपदी मुर्मू (15वाँ)",
+      "उपराष्ट्रपति: सी.पी. राधाकृष्णन (15वाँ)",
+      "प्रधानमंत्री: श्री नरेन्द्र मोदी (15वाँ)",
+      "मुख्य न्यायाधीश, सर्वोच्च न्यायालय: जस्टिस सूर्यकांत (53वें)",
+      "महान्यायवादी (अटॉर्नी जनरल): आर. वेंकटरमणि (16वाँ)",
+      "सॉलिसिटर जनरल: तुषार मेहता",
+      "सभापति, राज्यसभा: सी.पी. राधाकृष्णन | उपसभापति: श्री हरिवंश",
+      "नेता विपक्ष, राज्यसभा: मल्लिकार्जुन खड़गे | सत्तापक्ष नेता: जेपी नड्डा",
+      "अध्यक्ष, 18वीं लोकसभा: ओम बिड़ला | नेता विपक्ष, लोकसभा: राहुल गाँधी"
+    ]
+  },
+  {
+    cat: "officials",
+    tag: "निर्वाचन, CAG, सेना व सचिव",
+    tagClass: "",
+    title: "निर्वाचन आयोग, CAG व सशस्त्र सेना प्रमुख",
+    items: [
+      "मुख्य चुनाव आयुक्त: ज्ञानेश कुमार (26वाँ)",
+      "नियंत्रक एवं महालेखा परीक्षक (CAG): संजय मूर्ति (15वाँ)",
+      "महालेखा नियंत्रक (CGA): टीसीए कल्याणी (29वाँ)",
+      "कैबिनेट सचिव: टीवी सोमनाथन | विदेश सचिव: विक्रम मिसरी (35वाँ) | गृह सचिव: गोविन्द मोहन",
+      "राष्ट्रीय सुरक्षा सलाहकार: अजीत डोवाल",
+      "वायु सेनाध्यक्ष: अमरप्रीत सिंह (28वाँ)",
+      "अध्यक्ष, इसरो (ISRO): वी. नारायणन (11वें)",
+      "गवर्नर, भारतीय रिजर्व बैंक (RBI): संजय मल्होत्रा (26वें)"
+    ]
+  },
+  {
+    cat: "intl",
+    tag: "अंतर्राष्ट्रीय संस्थान व संगठन",
+    tagClass: "orange",
+    title: "संयुक्त राष्ट्र व प्रमुख वैश्विक संस्थाएँ",
+    items: [
+      "महासचिव, संयुक्त राष्ट्र संघ: एंटोनियो गुतरेस (पुर्तगाल)",
+      "उप-महासचिव, संयुक्त राष्ट्र संघ: अमीना जे. मोहम्मद (नाइजीरिया)",
+      "14वें अध्यक्ष, विश्व बैंक (IBRD): अजय बंगा",
+      "प्रबंध निदेशक, IMF: क्रिस्टालिना जॉर्जीएवा (बुल्गारिया)",
+      "महानिदेशक, विश्व व्यापार संगठन (WTO): नगोजी ओकोन्जो-इवेला",
+      "महासचिव, नाटो (NATO): मार्क रूटे (नीदरलैंड)",
+      "अध्यक्ष, न्यू डेवलपमेंट बैंक (ब्रिक्स बैंक): डिल्मा रूसेफ (ब्राजील)",
+      "अध्यक्ष, अंतर्राष्ट्रीय सौर गठबंधन (ISA): भारत (2024–26)"
+    ]
+  },
+  {
+    cat: "agri_minerals",
+    tag: "कृषिगत उत्पादन",
+    tagClass: "green",
+    title: "प्रमुख फसलें — विश्व व भारत में प्रथम",
+    items: [
+      "चावल: विश्व में भारत | भारत में पश्चिम बंगाल",
+      "गेहूँ / आलू: विश्व में चीन | भारत में उत्तर प्रदेश",
+      "मक्का: विश्व में अमेरिका | भारत में कर्नाटक",
+      "दलहन / दालें: विश्व में भारत | भारत में मध्य प्रदेश",
+      "गन्ना: विश्व में ब्राजील | भारत में उत्तर प्रदेश",
+      "जूट: विश्व में भारत | भारत में पश्चिम बंगाल",
+      "प्राकृतिक रबर: विश्व में थाइलैंड | भारत में केरल",
+      "कॉफी: विश्व में ब्राजील | भारत में कर्नाटक",
+      "दूध व चीनी: विश्व में भारत | दूध में उत्तर प्रदेश, चीनी में महाराष्ट्र"
+    ]
+  },
+  {
+    cat: "agri_minerals",
+    tag: "खनिज उत्पादन",
+    tagClass: "",
+    title: "प्रमुख खनिज — विश्व व भारत में प्रथम",
+    items: [
+      "कोयला / ग्रेफाइट: विश्व में चीन | भारत में ओडिशा",
+      "लौह अयस्क व बॉक्साइट: विश्व में ऑस्ट्रेलिया | भारत में ओडिशा",
+      "चाँदी, कच्चा तेल व जिप्सम: भारत में राजस्थान प्रथम",
+      "प्राकृतिक गैस: विश्व में अमेरिका | भारत में असम",
+      "मैंगनीज: विश्व में दक्षिण अफ्रीका | भारत में मध्य प्रदेश",
+      "सोना: विश्व में चीन | भारत में कर्नाटक",
+      "यूरेनियम: विश्व में कजाकिस्तान | भारत में आंध्र प्रदेश"
+    ]
+  },
+  {
+    cat: "forest",
+    tag: "भारत वन स्थिति रिपोर्ट - 2023",
+    tagClass: "green",
+    title: "18वीं वन रिपोर्ट के मुख्य आँकड़े (जारी: 21 दिसंबर 2024)",
+    items: [
+      "देश में कुल वन एवं वृक्षावरण: 8,27,357 वर्ग किमी. (25.17%)",
+      "कुल वनावरण का क्षेत्रफल: 7,15,343 वर्ग किमी. (21.76%)",
+      "कुल वृक्षावरण का क्षेत्रफल: 1,12,014 वर्ग किमी. (3.41%)",
+      "2021 की तुलना में कुल वन और वृक्ष आवरण में वृद्धि: 1,445 वर्ग किमी.",
+      "वन एवं वृक्ष आवरण में अधिकतम वृद्धि वाले राज्य: छत्तीसगढ़ (684 km²), उत्तर प्रदेश (559 km²), ओडिशा (559 km²), राजस्थान (394 km²)",
+      "क्षेत्रफल में सर्वाधिक वन एवं वृक्ष आवरण: मध्य प्रदेश (85,724 km²), अरुणाचल प्रदेश (67,083 km²), महाराष्ट्र (65,383 km²)"
+    ]
+  },
+  {
+    cat: "schemes_fest",
+    tag: "योजनाएँ, अभियान व उत्सव (2025–26)",
+    tagClass: "orange",
+    title: "प्रमुख राज्य योजनाएँ व चर्चित महोत्सव",
+    items: [
+      "अरुणोदई 3.0 व निजुत मोईना योजना 2.0: असम सरकार",
+      "मुख्यमंत्री महिला रोजगार योजना व मुख्यमंत्री प्रतिज्ञा योजना: बिहार सरकार",
+      "लाडो लक्ष्मी योजना व मातृ वन पहल: हरियाणा सरकार",
+      "पंडित दीनदयाल उपाध्याय गरीबी मुक्त गांव योजना: राजस्थान सरकार",
+      "प्रमुख उत्सव: हेमिस महोत्सव 2026 (लद्दाख), माधवपुर मेला 2026 (गुजरात), सरहूल महोत्सव 2026 (झारखंड), बोहाग बिहू 2026 (असम)"
+    ]
+  }
+];
+
+let selectedCat = "all";
+
+function setCat(cat, btn) {
+  selectedCat = cat;
+  document.querySelectorAll('#caChips .chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderCA();
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function renderCA() {
+  const q = (document.getElementById('caSearch').value || '').trim().toLowerCase();
+  const grid = document.getElementById('caGrid');
+
+  const filtered = caSections.filter(sec => {
+    const catMatch = selectedCat === 'all' || sec.cat === selectedCat;
+    const textMatch = !q || sec.title.toLowerCase().includes(q) || sec.items.some(i => i.toLowerCase().includes(q));
+    return catMatch && textMatch;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">कोई परिणाम नहीं मिला।</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(sec => `
+    <article class="card">
+      <span class="tag ${sec.tagClass}">${escapeHtml(sec.tag)}</span>
+      <h3>${escapeHtml(sec.title)}</h3>
+      <ul>
+        ${sec.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
+      </ul>
+    </article>
+  `).join('');
+}
+
+renderCA();
+</script>
+</body>
+</html>
